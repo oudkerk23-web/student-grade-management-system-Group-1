@@ -1,4 +1,4 @@
-package Student_Grade_System;
+package StudentGradeManagementSystem;
 
 import java.util.Scanner;
 
@@ -29,7 +29,11 @@ public class StudentGradeManagementSystem {
 	            switch (choice) {
 	                case 1: addStudent(); break;
 	                case 2: displayAll(); break;
-	                case 3: findGrade(); break;
+	                case 3: 
+	                	System.out.println("Please enter the name of a student: ");
+	                	String gradeString = findGrade();
+	                	System.out.println(gradeString);
+	                	break;
 	                case 4: showAverage(); break;
 	                case 5: showHighestLowest(); break;
 	                case 6: System.out.println("Goodbye!"); break;
@@ -68,9 +72,28 @@ public class StudentGradeManagementSystem {
 	
 	public static void displayAll() { 
 	// TODO Method to display all students in the system (option 2)
+		for (int i = 0; i < MAX_STUDENTS - 1; i++) {
+			System.out.print(names[i] + ", ");
+		}
+		System.out.print(names[MAX_STUDENTS]);
 	}
-	public static void findGrade() { 
+	public static String findGrade(String name) { 
 	// TODO Method to Allow users to search for a student’s grade by entering the student’s name. (option 3) 
+		var input = new Scanner(System.in);
+		var gradeIndex = -1;
+		
+		for (int i = 0; i < MAX_STUDENTS; i++) {
+			if (names[i] == name) {
+				gradeIndex = i;
+			}
+		}
+		
+		if (gradeIndex == -1) {
+			return("There is no student with that name.");
+		} else {
+			return(String.valueOf(grades[gradeIndex]));
+		}
+		
 	}
 	public static void showAverage() { 
 	// TODO Method to Compute and display the average grade of all students currently stored. (option 4) 
