@@ -97,6 +97,18 @@ public class StudentGradeManagementSystem {
 	}
 	public static void showAverage() { 
 	// TODO Method to Compute and display the average grade of all students currently stored. (option 4) 
+		if (count == 0) {
+			System.out.println("No students have been added yet.");
+			return;
+		}
+		
+		int total = 0;
+		for (int i = 0; i < count; i++) {
+			total += grades[i];
+		}
+		double average = (double) total/ count;
+		System.out.printf("Class average: %.2f%n", average);
+		
 	}
 	public static void showHighestLowest() { 
 	//TODO Method to Identify and display: The student with the highest grade & The student with the lowest grades (option 5) 
