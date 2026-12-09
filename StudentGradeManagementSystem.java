@@ -68,6 +68,25 @@ public class StudentGradeManagementSystem {
 		Store student information using parallel 1D arrays:
 		One array for student names
 		One array for student grades (option 1)*/ 
+		if (count >= MAX_STUDENTS) {
+			System.out.println("The student list is full!");
+			return;
+		}
+		
+		System.out.print("Enter student name: ");
+		String name = input.nextLine();
+		
+		}
+	
+		System.out.print("Enter student grade: ");
+		int grade = input.nextInt();
+		input.nextLine();
+		
+		names[count] = name;
+		grades[count] = grade;
+		count++;
+		System.out.println("Student added successfully");
+		
 	}
 	
 	public static void displayAll() { 
