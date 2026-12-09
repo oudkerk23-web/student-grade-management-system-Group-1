@@ -31,7 +31,7 @@ public class StudentGradeManagementSystem {
 	                case 2: displayAll(); break;
 	                case 3: 
 	                	System.out.println("Please enter the name of a student: ");
-	                	String gradeString = findGrade();
+	                	String gradeString = findGrade(input.nextLine());
 	                	System.out.println(gradeString);
 	                	break;
 	                case 4: showAverage(); break;
@@ -75,8 +75,6 @@ public class StudentGradeManagementSystem {
 		
 		System.out.print("Enter student name: ");
 		String name = input.nextLine();
-		
-		}
 	
 		System.out.print("Enter student grade: ");
 		int grade = input.nextInt();
@@ -98,7 +96,6 @@ public class StudentGradeManagementSystem {
 	}
 	public static String findGrade(String name) { 
 	// TODO Method to Allow users to search for a student’s grade by entering the student’s name. (option 3) 
-		var input = new Scanner(System.in);
 		var gradeIndex = -1;
 		
 		for (int i = 0; i < MAX_STUDENTS; i++) {
