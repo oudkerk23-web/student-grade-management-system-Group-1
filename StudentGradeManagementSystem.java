@@ -56,11 +56,27 @@ public class StudentGradeManagementSystem {
 	
 	//Method to read the choices
 	
-	public static int readChoice() {			
+	public static int readChoice() {
+		int choice;
+		while (true) {
+			
 		System.out.print("\nPlease enter a number for one of the following options: ");
-        int choice = input.nextInt();
-        input.nextLine();              // consume the new line left by nextInt()
+        
+		if (input.hasNextInt()) {
+			
+		choice = input.nextInt();
+        input.nextLine();     
+        // consume the new line left by nextInt()
+        if (choice >=1 && choice <=6) {
+        
         return choice;
+        } else {
+        	System.out.println ("Invalid choice! Please enter a number between 1 and 6.");
+        }
+		} else {
+			System.out.println("Invalid input! Please enter a number.");
+			input.nextLine();
+		}
     }
 	
 	public static void addStudent() { 
@@ -72,15 +88,35 @@ public class StudentGradeManagementSystem {
 			System.out.println("The student list is full!");
 			return;
 		}
-		
+		String name;
+		while(true) {
 		System.out.print("Enter student name: ");
-		String name = input.nextLine();
+		name = input.nextLine().trim();
 		
+		if (name.isEmpty()) {
+			System.out.println("Invalid name! Please enter a student name.");
+		} else {
+			break;
 		}
-	
+		}
+		int grade;
+		while (true) {
 		System.out.print("Enter student grade: ");
-		int grade = input.nextInt();
+		if (input.hasNextInt()) {
+		grade = input.nextInt();
 		input.nextLine();
+		
+		if (grade >= 0 && grade <=100) {
+			break;
+		} else {
+			System.out.println("Invalid grade! Please enter a value between 0 and 100.");
+			
+		}
+		} else {
+			System.out.println("Invalid input! Please enter a number.");
+			input.nextLine();
+		}
+		}
 		
 		names[count] = name;
 		grades[count] = grade;
