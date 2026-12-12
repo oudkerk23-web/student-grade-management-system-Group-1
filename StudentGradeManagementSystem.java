@@ -94,8 +94,9 @@ public class StudentGradeManagementSystem {
 	
 	public static void displayAll() { 
 	// TODO Method to display all students in the system (option 2)
-		for (int i = 0; i < MAX_STUDENTS - 1; i++) {
-			System.out.print(names[i] + ", ");
+		System.out.println("List of students and grades: ");
+		for (int i = 0; i < count - 1; i++) {
+			System.out.println(names[i] + " - " + grades[i]);
 		}
 		System.out.print(names[MAX_STUDENTS]);
 	}
@@ -103,8 +104,8 @@ public class StudentGradeManagementSystem {
 	// TODO Method to Allow users to search for a student’s grade by entering the student’s name. (option 3) 
 		var gradeIndex = -1;
 		
-		for (int i = 0; i < MAX_STUDENTS; i++) {
-			if (names[i] == name) {
+		for (int i = 0; i < count; i++) {
+			if (names[i].equalsIgnoreCase(name)) {
 				gradeIndex = i;
 			}
 		}
@@ -112,7 +113,7 @@ public class StudentGradeManagementSystem {
 		if (gradeIndex == -1) {
 			return("There is no student with that name.");
 		} else {
-			return(String.valueOf(grades[gradeIndex]));
+			return(names[i] + "'s grade: " + String.valueOf(grades[gradeIndex]));
 		}
 		
 	}
