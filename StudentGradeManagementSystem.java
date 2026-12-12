@@ -57,27 +57,25 @@ public class StudentGradeManagementSystem {
 	//Method to read the choices
 	
 	public static int readChoice() {
-		int choice;
+		
 		while (true) {
 			
 		System.out.print("\nPlease enter a number for one of the following options: ");
         
-		if (input.hasNextInt()) {
+		if (!input.hasNextInt()) {
 			
-		choice = input.nextInt();
-        input.nextLine();     
-        // consume the new line left by nextInt()
-        if (choice >=1 && choice <=6) {
-        
-        return choice;
-        } else {
-        	System.out.println ("Invalid choice! Please enter a number between 1 and 6.");
-        }
-		} else {
-			System.out.println("Invalid input! Please enter a number.");
-			input.nextLine();
-		}
+			System.out.println("Invalid choice! Please enter a number between 1 and 6.");
+			input.nextLine();     
+			continue;
     }
+		int choice = input.nextInt();
+		input.nextLine();
+		
+		if (choice >=1 && choice <= 6) {
+			return choice;
+		}
+		System.out.println("Invalid choice! Please enter a number between 1 and 6.");
+		}
 	
 	public static void addStudent() { 
 		/* TODO Method to Allow users to enter a student name and the corresponding grade.
@@ -102,6 +100,7 @@ public class StudentGradeManagementSystem {
 		int grade;
 		while (true) {
 		System.out.print("Enter student grade: ");
+		
 		if (input.hasNextInt()) {
 		grade = input.nextInt();
 		input.nextLine();
@@ -162,7 +161,7 @@ public class StudentGradeManagementSystem {
 			total += grades[i];
 		}
 		double average = (double) total/ count;
-		System.out.printf("Class average: %.2f%n", average);
+		System.out.printf("Class Average: %.1f%n", average);
 		
 	}
 	public static void showHighestLowest() { 
