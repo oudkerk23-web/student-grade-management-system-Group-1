@@ -21,7 +21,7 @@ public class StudentGradeManagementSystem {
     static Scanner input = new Scanner(System.in);
 
 	public static void main(String[] args) {
-		 System.out.println("Welcome please type the number for one of the following options \n");
+		 System.out.println("Welcome to Student Grade Management System\n");
 	        int choice;
 	        do {
 	            printMenu();
@@ -36,7 +36,7 @@ public class StudentGradeManagementSystem {
 	                	break;
 	                case 4: showAverage(); break;
 	                case 5: showHighestLowest(); break;
-	                case 6: System.out.println("Goodbye!"); break;
+	                case 6: System.out.println("\nGoodbye!"); break;
 	                default: System.out.println("\nInvalid choice! Please enter a number between 1 and 6.");
 	            }
 	            System.out.println();
@@ -58,10 +58,15 @@ public class StudentGradeManagementSystem {
 	
 	public static int readChoice() {			
 		System.out.print("\nPlease enter a number for one of the following options: ");
-        int choice = input.nextInt();
-        input.nextLine();              // consume the new line left by nextInt()
-        return choice;
-    }
+		String line = input.nextLine().trim();      // read the whole line as text
+		if (line.length() == 1) {                   // the menu only has one digit option
+			char ch = line.charAt(0);              
+			if (ch >= '1' && ch <= '6') {           
+				return Integer.parseInt(line);      
+			}
+		}
+    	return -1;                                  
+	}
 	
 	public static void addStudent() { 
 		/* TODO Method to Allow users to enter a student name and the corresponding grade.
