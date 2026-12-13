@@ -30,13 +30,14 @@ public class StudentGradeManagementSystem {
 	                case 1: addStudent(); break;
 	                case 2: displayAll(); break;
 	                case 3: 
-	                	System.out.println("Please enter the name of a student: ");
-	                	String gradeString = findGrade();
+	                	System.out.print("Please enter the name of a student: ");
+	                	String name = input.nextLine().trim();
+	                	String gradeString = findGrade(name);
 	                	System.out.println(gradeString);
 	                	break;
 	                case 4: showAverage(); break;
 	                case 5: showHighestLowest(); break;
-	                case 6: System.out.println("Goodbye!"); break;
+	                case 6: System.out.print("\nGoodbye!"); break;
 	                default: System.out.println("\nInvalid choice! Please enter a number between 1 and 6.");
 	            }
 	            System.out.println();
@@ -57,64 +58,58 @@ public class StudentGradeManagementSystem {
 	//Method to read the choices
 	
 	public static int readChoice() {
-		
-		while (true) {
-			
 		System.out.print("\nPlease enter a number for one of the following options: ");
-        
-		if (!input.hasNextInt()) {
-			
-			System.out.println("Invalid choice! Please enter a number between 1 and 6.");
-			input.nextLine();     
-			continue;
-    }
-		int choice = input.nextInt();
-		input.nextLine();
-		
-		if (choice >=1 && choice <= 6) {
-			return choice;
+		String line = input.nextLine().trim();      // read the whole line as text
+		if (line.length() == 1) {                   // the menu only has one digit option
+			char ch = line.charAt(0);              
+			if (ch >= '1' && ch <= '6') {           
+				return Integer.parseInt(line);      
+			}
 		}
-		System.out.println("Invalid choice! Please enter a number between 1 and 6.");
-		}
-	
+    	return -1;                                  
+	}
 	public static void addStudent() { 
-		/* TODO Method to Allow users to enter a student name and the corresponding grade.
-		Store student information using parallel 1D arrays:
-		One array for student names
-		One array for student grades (option 1)*/ 
+		/* Option 1: Allow users to enter a student name and the corresponding grade.
+		Stores student information using parallel 1D arrays*/ 
 		if (count >= MAX_STUDENTS) {
 			System.out.println("The student list is full!");
 			return;
 		}
+
 		String name;
 		while(true) {
-		System.out.print("Enter student name: ");
-		name = input.nextLine().trim();
-		
-		if (name.isEmpty()) {
-			System.out.println("Invalid name! Please enter a student name.");
-		} else {
-			break;
+			System.out.print("Enter student name: ");
+			name = input.nextLine().trim();
+			
+			if (name.isEmpty()) {
+				System.out.println("Invalid name! Please enter a student name.");
+			} else {
+				break;
+			}
 		}
-		}
+
 		int grade;
 		while (true) {
-		System.out.print("Enter student grade: ");
-		
-		if (input.hasNextInt()) {
-		grade = input.nextInt();
-		input.nextLine();
-		
-		if (grade >= 0 && grade <=100) {
-			break;
-		} else {
-			System.out.println("Invalid grade! Please enter a value between 0 and 100.");
+			System.out.print("Enter student grade: ");
 			
-		}
-		} else {
-			System.out.println("Invalid input! Please enter a number.");
-			input.nextLine();
-		}
+			if (input.hasNextInt()) {
+				grade = input.nextInt();
+				input.nextLine();
+			
+				if (grade >= 0 && grade <=100) {
+					break;
+				} 
+				
+				else {
+					System.out.println("Invalid grade! Please enter a value between 0 and 100.");
+					
+				}
+			} 
+			
+			else {
+				System.out.println("Invalid input! Please enter a number.");
+				input.nextLine();
+			}
 		}
 		
 		names[count] = name;
@@ -125,32 +120,32 @@ public class StudentGradeManagementSystem {
 	}
 	
 	public static void displayAll() { 
-	// TODO Method to display all students in the system (option 2)
-		for (int i = 0; i < MAX_STUDENTS - 1; i++) {
-			System.out.print(names[i] + ", ");
-		}
-		System.out.print(names[MAX_STUDENTS]);
-	}
+	// Option 2: Displays all students in the system
+	    if (count == 0) {
+            System.out.println("No students have been added yet.");
+            return;
+        }
+        
+		System.out.println("List of Students and Grades:");
+		
+        for (int i = 0; i < count; i++) {
+            System.out.println(names[i] + " - " + grades[i]);
+        }
+    }
+	
 	public static String findGrade(String name) { 
-	// TODO Method to Allow users to search for a student’s grade by entering the student’s name. (option 3) 
-		var input = new Scanner(System.in);
-		var gradeIndex = -1;
-		
-		for (int i = 0; i < MAX_STUDENTS; i++) {
-			if (names[i] == name) {
-				gradeIndex = i;
-			}
-		}
-		
-		if (gradeIndex == -1) {
-			return("There is no student with that name.");
-		} else {
-			return(String.valueOf(grades[gradeIndex]));
-		}
-		
-	}
+	// Option 3: Allow users to search for a student’s grade by entering the student’s name.
+		 name = name.trim();
+        for (int i = 0; i < count; i++) {
+            if (names[i].equalsIgnoreCase(name)) { 
+                return names[i] + "'s Grade: " + grades[i];
+            }
+        }
+        return "There is no student with that name.";
+    }
+
 	public static void showAverage() { 
-	// TODO Method to Compute and display the average grade of all students currently stored. (option 4) 
+	// Option 4: Compute and display the average grade of all students currently stored.
 		if (count == 0) {
 			System.out.println("No students have been added yet.");
 			return;
@@ -165,7 +160,27 @@ public class StudentGradeManagementSystem {
 		
 	}
 	public static void showHighestLowest() { 
-	//TODO Method to Identify and display: The student with the highest grade & The student with the lowest grades (option 5) 
+	// Option 5: Identify and display: The student with the highest grade & The student with the lowest grades
+		if (count == 0) {
+			System.out.println("No students have been added yet.");
+			return;
+		}
+		
+		int highIndex = 0;
+		int lowIndex = 0;
+		
+		for (int i = 1; i < count; i++) {
+			if (grades[i] > grades[highIndex]) {
+				highIndex = i;
+			}
+			if (grades[i] < grades[lowIndex]) {
+				lowIndex = i;
+			}
+		}
+		
+		System.out.println("Highest Grade: " + names[highIndex] + " - " + grades[highIndex]);
+		System.out.println("Lowest Grade: " + names[lowIndex] + " - " + grades[lowIndex]);
+		
 	}
 	
 }
