@@ -37,8 +37,8 @@ public class StudentGradeManagementSystem {
 	                	break;
 	                case 4: showAverage(); break;
 	                case 5: showHighestLowest(); break;
-	                case 6: System.out.print("\nGoodbye!"); break;
-	                default: System.out.println("\nInvalid choice! Please enter a number between 1 and 6.");
+	                case 6: System.out.print("Goodbye!"); break;
+	                default: System.out.println("Invalid choice! Please enter a number between 1 and 6.");
 	            }
 	            System.out.println();
 	        } while (choice != 6);
@@ -59,7 +59,8 @@ public class StudentGradeManagementSystem {
 	
 	public static int readChoice() {
 		System.out.print("\nPlease enter your choice (1-6): ");
-		String line = input.nextLine().trim();      // read the whole line as text
+		String line = input.nextLine().trim();  	// read the whole line as text
+		System.out.println("");
 		if (line.length() == 1) {                   // the menu only has one digit option
 			char ch = line.charAt(0);              
 			if (ch >= '1' && ch <= '6') {           
@@ -80,7 +81,7 @@ public class StudentGradeManagementSystem {
 		while(true) {
 			System.out.print("Enter student name: ");
 			name = input.nextLine().trim();
-			
+			System.out.println("");
 			if (name.isEmpty()) {
 				System.out.println("Invalid name! Please enter a student name.");
 			} else {
@@ -95,6 +96,7 @@ public class StudentGradeManagementSystem {
 			if (input.hasNextInt()) {
 				grade = input.nextInt();
 				input.nextLine();
+				System.out.println("");
 			
 				if (grade >= 0 && grade <=100) {
 					break;
@@ -135,7 +137,7 @@ public class StudentGradeManagementSystem {
 	
 	public static String findGrade(String name) { 
 	// Option 3: Allow users to search for a student’s grade by entering the student’s name.
-		 name = name.trim();
+		name = name.trim();
         for (int i = 0; i < count; i++) {
             if (names[i].equalsIgnoreCase(name)) { 
                 return names[i] + "'s Grade: " + grades[i];
