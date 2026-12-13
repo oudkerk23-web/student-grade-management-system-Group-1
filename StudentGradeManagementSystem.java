@@ -21,7 +21,7 @@ public class StudentGradeManagementSystem {
     static Scanner input = new Scanner(System.in);
 
 	public static void main(String[] args) {
-		 System.out.println("Welcome please type the number for one of the following options \n");
+		 System.out.println("Welcome to Student Grade Management System \n");
 	        int choice;
 	        do {
 	            printMenu();
@@ -58,7 +58,7 @@ public class StudentGradeManagementSystem {
 	//Method to read the choices
 	
 	public static int readChoice() {
-		System.out.print("\nPlease enter a number for one of the following options: ");
+		System.out.print("\nPlease enter your choice (1-6): ");
 		String line = input.nextLine().trim();      // read the whole line as text
 		if (line.length() == 1) {                   // the menu only has one digit option
 			char ch = line.charAt(0);              
